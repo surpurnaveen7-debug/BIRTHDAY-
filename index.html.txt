@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>For My Sati ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      text-align: center;
+      background: black;
+      color: white;
+    }
+
+    .container {
+      display: none;
+    }
+
+    input, button {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      margin-top: 10px;
+    }
+
+    button {
+      background: #ff4d6d;
+      color: white;
+      cursor: pointer;
+    }
+
+    h1 {
+      color: #ff4d6d;
+    }
+
+    .slideshow img {
+      width: 250px;
+      height: 250px;
+      border-radius: 20px;
+      display: none;
+    }
+
+    .gift {
+      font-size: 60px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    .letter {
+      background: white;
+      color: black;
+      padding: 20px;
+      border-radius: 20px;
+      width: 80%;
+      margin: auto;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- 🔒 Password -->
+  <h2>Enter Secret Code 💖</h2>
+  <input type="password" id="pass" placeholder="Enter code">
+  <br>
+  <button onclick="checkPass()">Unlock</button>
+
+  <div class="container" id="main">
+
+    <!-- ⌨️ Typing -->
+    <h1 id="typing"></h1>
+
+    <!-- ⏳ Countdown -->
+    <p id="countdown"></p>
+
+    <!-- 🎵 Music -->
+    <audio autoplay loop>
+      <source src="music.mp3">
+    </audio>
+
+    <!-- 📸 Photos -->
+    <div class="slideshow">
+      <img src="photo1.jpg" class="slide">
+      <img src="photo2.jpg" class="slide">
+      <img src="photo3.jpg" class="slide">
+    </div>
+
+    <!-- 🕯️ Candle -->
+    <div onclick="blow()">🕯️</div>
+    <p id="wish" class="hidden">Wish made 💖</p>
+
+    <!-- 🎁 Gift -->
+    <div class="gift" onclick="openGift()">🎁</div>
+
+    <div id="letter" class="letter hidden">
+      My dear Sati ❤️ <br><br>
+      You are my happiness, my peace, my everything 💖 <br><br>
+      I’m lucky to have you Pratiksha ✨ <br><br>
+      Happy Birthday 💕
+    </div>
+
+  </div>
+
+<script>
+  // Password
+  function checkPass(){
+    let p = document.getElementById("pass").value;
+    if(p === "sati123"){
+      document.getElementById("main").style.display="block";
+    } else {
+      alert("Wrong password 😅");
+    }
+  }
+
+  // Typing
+  let text = "🎉 Happy Birthday My Sati ❤️";
+  let i=0;
+  function type(){
+    if(i < text.length){
+      document.getElementById("typing").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(type, 80);
+    }
+  }
+  type();
+
+  // Countdown
+  let countDate = new Date("March 25, 2026 00:00:00").getTime();
+  let x = setInterval(()=>{
+    let now = new Date().getTime();
+    let d = countDate - now;
+
+    let days = Math.floor(d/(1000*60*60*24));
+    document.getElementById("countdown").innerHTML =
+      "Countdown: " + days + " days left 💖";
+  },1000);
+
+  // Slideshow
+  let index=0;
+  let slides=document.getElementsByClassName("slide");
+  function show(){
+    for(let i=0;i<slides.length;i++) slides[i].style.display="none";
+    index++;
+    if(index>slides.length) index=1;
+    slides[index-1].style.display="block";
+    setTimeout(show,2000);
+  }
+  show();
+
+  // Candle
+  function blow(){
+    document.getElementById("wish").classList.remove("hidden");
+  }
+
+  // Gift
+  function openGift(){
+    document.getElementById("letter").classList.remove("hidden");
+  }
+</script>
+
+</body>
+</html>
